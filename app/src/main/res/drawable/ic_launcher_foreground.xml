@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Stylized wing mark -->
+    <path
+        android:fillColor="#B4C5FF"
+        android:pathData="M30,62 C40,38 52,30 68,26 C64,42 58,58 46,70 C40,76 32,74 30,62 Z" />
+    <path
+        android:fillColor="#7E8FE8"
+        android:pathData="M34,72 C48,66 62,64 78,66 C70,76 58,84 44,82 C38,81 34,77 34,72 Z" />
+</vector>

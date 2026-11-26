@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 dark palette: indigo accents on near-black -->
+    <color name="md_primary">#B4C5FF</color>
+    <color name="md_on_primary">#1B2B6B</color>
+    <color name="md_primary_container">#33448F</color>
+    <color name="md_on_primary_container">#DCE1FF</color>
+    <color name="md_secondary">#C4C6DD</color>
+    <color name="md_on_secondary">#2D3046</color>
+    <color name="md_surface">#121318</color>
+    <color name="md_on_surface">#E3E1E9</color>
+    <color name="md_surface_variant">#1E1F28</color>
+    <color name="md_on_surface_variant">#C6C5D0</color>
+
+    <!-- Chat bubbles -->
+    <color name="bubble_user">#33448F</color>
+    <color name="bubble_user_text">#DCE1FF</color>
+    <color name="bubble_assistant">#1E1F28</color>
+    <color name="bubble_assistant_text">#E3E1E9</color>
+
+    <!-- Launcher -->
+    <color name="ic_launcher_background">#1B2B6B</color>
+</resources>

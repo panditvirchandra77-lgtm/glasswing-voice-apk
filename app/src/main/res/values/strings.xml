@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Glasswing</string>
+    <string name="btn_hold_to_talk">🎤 Hold to Talk</string>
+    <string name="btn_settings">⚙</string>
+    <string name="btn_save">Save</string>
+    <string name="status_ready">Ready. Hold the mic button and speak.</string>
+    <string name="status_listening">Listening…</string>
+    <string name="status_thinking">Thinking…</string>
+    <string name="status_speaking">Speaking…</string>
+    <string name="status_no_stt">Speech recognition not available on this device</string>
+    <string name="status_no_match">No speech heard</string>
+    <string name="status_timeout">No speech input detected</string>
+    <string name="status_error">Speech error %1$d</string>
+    <string name="status_error_msg">Error: %1$s</string>
+    <string name="label_base_url">Base URL</string>
+    <string name="label_api_token">API Token</string>
+    <string name="label_pitch">Voice Pitch</string>
+    <string name="label_speed">Voice Speed</string>
+    <string name="hint_token">sk-…</string>
+</resources>
