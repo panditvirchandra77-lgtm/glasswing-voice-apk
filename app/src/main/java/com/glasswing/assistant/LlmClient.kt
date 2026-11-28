@@ -114,10 +114,11 @@ class LlmClient(private val context: Context) {
     }
 
     companion object {
-        // Coarena (OpenAI-compatible). Free-tier model: Gemini 3.8 Flash.
-        const val DEFAULT_BASE_URL = "https://coarena.ai/api/v1"
+        // Base URL: same as before (our OpenClaw gateway). The client appends
+        // "/v1/chat/completions", so this must NOT end in /v1 (else double /v1/v1).
+        const val DEFAULT_BASE_URL = "https://nebula-claw.tailed4b62.ts.net:8443"
         const val MODEL = "gemini-3-8-flash"
-        // Coarena API key (Access: Everything, valid until Feb 13 2027).
+        // Only the key changed: coarena API key (Access: Everything, valid until Feb 13 2027).
         const val DEFAULT_API_TOKEN = "coa_f092b8f1ee1c3c8a992726c3593d6edd"
     }
 }

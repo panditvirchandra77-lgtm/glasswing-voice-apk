@@ -6,8 +6,9 @@ an OpenAI-compatible streaming chat-completion request to your OpenClaw
 gateway, and the reply is spoken aloud with Android TTS.
 
 - **Kotlin**, minSdk 24, targetSdk 34, Material 3 dark theme
-- **Default endpoint:** `https://coarena.ai/api/v1` (OpenAI-compatible)
-- **Default model:** `gemini-3-8-flash` (Coarena free tier)
+- **Default endpoint:** `https://nebula-claw.tailed4b62.ts.net:8443` (OpenClaw gateway; client appends `/v1/chat/completions`)
+- **Default model:** `gemini-3-8-flash`
+- **Default key:** coarena API key (only the key changed; base URL stays as before)
 - **Settings screen:** editable Base URL, API token, model, voice pitch/speed
 
 ## Build
