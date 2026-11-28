@@ -62,6 +62,21 @@ object TtsClient {
     fun synthesize(context: Context, replyText: String, speedFactor: Float, cb: Callback) {
         Thread {
             var lastError = "no engine succeeded"
+            // 0) Gemini TTS via our server (/tts -> Gemini 3.8 Flash TTS, voice Kore)
+            try {
+                val prefs = context.getSharedPreferences("glasswing", Context.MODE_PRIVATE)
+                val base = (prefs.getString("base_url", "") ?: "").ifEmpty { null }
+                    ?: LlmClient.DEFAULT_BASE_URL
+                val voice = prefs.getString("tts_voice", "Kore") ?: "Kore"
+                val wav = callGeminiServerTts(base, voice, replyText)
+                if (wav != null && wav.isNotEmpty()) {
+                    cb.onAudioReady(wav, "audio/wav")
+                    return@Thread
+                }
+                lastError = "gemini: empty"
+            } catch (e: Exception) {
+                lastError = "gemini: ${e.message}"
+            }
             // 1) Edge TTS
             try {
                 val mp3 = callEdgeTts(replyText, VOICE_HINGLISH)
@@ -69,9 +84,9 @@ object TtsClient {
                     cb.onAudioReady(mp3, "audio/mpeg")
                     return@Thread
                 }
-                lastError = "edge: empty"
+                lastError = "edge: empty ($lastError)"
             } catch (e: Exception) {
-                lastError = "edge: ${e.message}"
+                lastError = "edge: ${e.message} ($lastError)"
             }
             // 2) Google Translate TTS (keyless REST)
             try {
@@ -87,6 +102,27 @@ object TtsClient {
             // 3) system TTS
             cb.onFallbackToSystemTts(lastError)
         }.start()
+    }
+
+    // ---------------- Gemini TTS via our server (/tts) ----------------
+
+    /** POSTs {input, voice} to <base>/tts and returns WAV bytes (Gemini Kore voice). */
+    private fun callGeminiServerTts(base: String, voice: String, text: String): ByteArray? {
+        val url = URL(base.trimEnd('/') + "/tts")
+        val payload = JSONObject()
+            .put("input", text)
+            .put("voice", voice)
+            .toString()
+        val conn = (url.openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 15000
+            readTimeout = 60000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json")
+        }
+        conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+        if (conn.responseCode != 200) throw RuntimeException("HTTP ${conn.responseCode}")
+        return conn.inputStream.readBytes()
     }
 
     // ---------------- Microsoft Edge read-aloud ----------------
