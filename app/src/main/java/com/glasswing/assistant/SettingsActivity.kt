@@ -17,6 +17,7 @@ class SettingsActivity : AppCompatActivity() {
 
         val etBaseUrl = findViewById<EditText>(R.id.etBaseUrl)
         val etToken = findViewById<EditText>(R.id.etToken)
+        val etModel = findViewById<EditText>(R.id.etModel)
         val swGemini = findViewById<android.widget.Switch>(R.id.swGeminiTts)
         val sbPitch = findViewById<SeekBar>(R.id.sbPitch)
         val sbSpeed = findViewById<SeekBar>(R.id.sbSpeed)
@@ -28,7 +29,8 @@ class SettingsActivity : AppCompatActivity() {
         etBaseUrl.setText(
             prefs.getString("base_url", LlmClient.DEFAULT_BASE_URL)
         )
-        etToken.setText(prefs.getString("api_token", ""))
+        etToken.setText(prefs.getString("api_token", LlmClient.DEFAULT_API_TOKEN))
+        etModel.setText(prefs.getString("model", LlmClient.MODEL))
 
         fun fmt(v: Float) = String.format(java.util.Locale.US, "%.2f", v)
 
@@ -60,6 +62,7 @@ class SettingsActivity : AppCompatActivity() {
             prefs.edit()
                 .putString("base_url", etBaseUrl.text.toString().trim())
                 .putString("api_token", etToken.text.toString().trim())
+                .putString("model", etModel.text.toString().trim().ifBlank { LlmClient.MODEL })
                 .putBoolean("use_gemini_tts", swGemini.isChecked)
                 .putFloat("voice_pitch", 0.5f + sbPitch.progress / 100f * 1.5f)
                 .putFloat("voice_speed", 0.5f + sbSpeed.progress / 100f * 1.5f)

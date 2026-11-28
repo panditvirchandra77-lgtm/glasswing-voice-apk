@@ -26,7 +26,11 @@ class LlmClient(private val context: Context) {
     private fun baseUrl(): String =
         prefs().getString("base_url", DEFAULT_BASE_URL) ?: DEFAULT_BASE_URL
 
-    private fun apiToken(): String = prefs().getString("api_token", "") ?: ""
+    private fun apiToken(): String =
+        prefs().getString("api_token", DEFAULT_API_TOKEN) ?: DEFAULT_API_TOKEN
+
+    private fun model(): String =
+        prefs().getString("model", MODEL) ?: MODEL
 
     fun chat(userText: String, cb: Callback) {
         Thread {
@@ -47,7 +51,7 @@ class LlmClient(private val context: Context) {
                 }
 
                 val body = JSONObject().apply {
-                    put("model", MODEL)
+                    put("model", model())
                     put("stream", true)
                     put(
                         "messages",
@@ -110,8 +114,10 @@ class LlmClient(private val context: Context) {
     }
 
     companion object {
-        const val DEFAULT_BASE_URL =
-            "https://nebula-claw.tailed4b62.ts.net:8443"
-        const val MODEL = "openclaw/talk"
+        // Coarena (OpenAI-compatible). Free-tier model: Gemini 3.8 Flash.
+        const val DEFAULT_BASE_URL = "https://coarena.ai/api/v1"
+        const val MODEL = "gemini-3-8-flash"
+        // Coarena API key (Access: Everything, valid until Feb 13 2027).
+        const val DEFAULT_API_TOKEN = "coa_f092b8f1ee1c3c8a992726c3593d6edd"
     }
 }
