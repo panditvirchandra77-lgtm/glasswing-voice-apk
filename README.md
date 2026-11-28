@@ -6,9 +6,9 @@ an OpenAI-compatible streaming chat-completion request to your OpenClaw
 gateway, and the reply is spoken aloud with Android TTS.
 
 - **Kotlin**, minSdk 24, targetSdk 34, Material 3 dark theme
-- **Default endpoint:** `https://nebula-claw.tailed4b62.ts.net:8443/v1/chat/completions`
-- **Default model:** `openclaw/talk`
-- **Settings screen:** editable Base URL, API token, voice pitch/speed
+- **Default endpoint:** `https://coarena.ai/api/v1` (OpenAI-compatible)
+- **Default model:** `gemini-3-8-flash` (Coarena free tier)
+- **Settings screen:** editable Base URL, API token, model, voice pitch/speed
 
 ## Build
 
@@ -38,7 +38,6 @@ app/src/main/java/com/glasswing/assistant/
   SettingsActivity.kt  — Base URL, token, pitch/speed settings
 ```
 
-The gateway endpoint is expected to speak for the assistant: whatever the
-`openclaw/talk` model streams back is displayed and spoken. The app sends only
-the user's utterance; server-side behavior (tools, autonomy, token limits) is
-controlled by your gateway configuration.
+The app streams an OpenAI-compatible chat completion from the configured
+endpoint (default Coarena `gemini-3-8-flash`). The app sends only the user's
+utterance; server-side behavior is controlled by the endpoint you point it at.
